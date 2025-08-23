@@ -6,9 +6,10 @@ console.log(
 console.log("------------------------");
 
 const strings = ["Hello", "World", "!!!"];
-console.log(`До массиву рядків ${strings} доданий ще один рядок.`);
-const result = strings.push("Lorem");
-console.log(`Останній результат: ${strings}`);
+strings[strings.length] = "Lorem";
+console.log(
+  `До массиву рядків доданий ще один рядок. Останній результат: ${strings}`
+);
 
 console.log("------------------------");
 
@@ -47,12 +48,11 @@ for (const text of stringsArray) {
 console.log("------------------------");
 
 const newBigNumberArray = [21, 22, 23, 24, 25, 126, 27, 278, 89, 30];
-console.log(
-  `Массив ${newBigNumberArray} має найбільше число ${Math.max.apply(
-    null,
-    newBigNumberArray
-  )}`
-);
+let bigNumber = newBigNumberArray[0];
+for (const newNumber of newBigNumberArray) {
+  if (bigNumber < newNumber) bigNumber = newNumber;
+}
+console.log(bigNumber);
 
 console.log("------------------------");
 
